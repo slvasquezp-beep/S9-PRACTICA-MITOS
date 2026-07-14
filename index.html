@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Olimpo: Mitos y Leyendas</title>
+    <!-- Google Fonts para una tipografía clásica y elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --oro: #d4af37;
+            --oro-oscuro: #aa8411;
+            --oscuro-principal: #11141a;
+            --oscuro-secundario: #1a1f29;
+            --texto-claro: #f4f4f5;
+            --texto-gris: #a0a5b5;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--oscuro-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            color: var(--oro);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVEGACIÓN (HEADER) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 20, 26, 0.95);
+            border-bottom: 2px solid var(--oro);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--oro);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--oro);
+        }
+
+        /* --- SECCIÓN HERO (INICIO) --- */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(17, 20, 26, 0.7), rgba(17, 20, 26, 0.95)), 
+                        url('https://images.unsplash.com/photo-1608155686393-8fdd966d784d?q=80&w=1600') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        #inicio h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        #inicio p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--texto-gris);
+        }
+
+        .btn-cta {
+            background-color: transparent;
+            color: var(--oro);
+            border: 2px solid var(--oro);
+            padding: 0.8rem 2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--oro);
+            color: var(--oscuro-principal);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- SECCIÓN DIOSES (TARJETAS) --- */
+        section {
+            padding: 5rem 10% 3rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--oro);
+            margin: 10px auto 0 auto;
+        }
+
+        .grid-dioses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--oscuro-secundario);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--oro);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.3s ease;
+        }
+
+        .card:hover .card-img {
+            filter: grayscale(0%);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--texto-gris);
+        }
+
+        /* --- SECCIÓN HISTORIAS (CONTENIDO DE DOS COLUMNAS) --- */
+        .mitos-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .mito-item {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .mito-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .mito-img {
+            flex: 1;
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--oro);
+        }
+
+        .mito-texto {
+            flex: 1.2;
+        }
+
+        .mito-texto h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- SECCIÓN CONTACTO Y FOOTER --- */
+        #contacto {
+            background-color: var(--oscuro-secundario);
+            text-align: center;
+            padding: 5rem 10%;
+        }
+
+        .form-contacto {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-contacto input, .form-contacto textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--oscuro-principal);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--texto-claro);
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 4px;
+        }
+
+        .form-contacto input:focus, .form-contacto textarea:focus {
+            outline: none;
+            border-color: var(--oro);
+        }
+
+        footer {
+            background-color: var(--oscuro-principal);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            color: var(--texto-gris);
+        }
+
+        footer span {
+            color: var(--oro);
+        }
+
+        /* --- DISEÑO RESPONSIVO (MÓVILES) --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            #inicio h1 {
+                font-size: 2.2rem;
+            }
+
+            .mito-item, .mito-item:nth-child(even) {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 5rem 5% 2rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header>
+        <div class="logo">OLIMPO</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#dioses">Los Grandes</a></li>
+                <li><a href="#mitos">Historias</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INICIO / HERO -->
+    <section id="inicio">
+        <h1>Mitología Griega</h1>
+        <p>Adéntrate en el asombroso mundo de los dioses del Olimpo, héroes legendarios y las épicas batallas que forjaron los mitos más antiguos de la humanidad.</p>
+        <a href="#dioses" class="btn-cta">Explorar el Reino</a>
+    </section>
+
+    <!-- SECCIÓN DIOSES (TARJETAS) -->
+    <section id="dioses">
+        <h2 class="section-title">Los Tres Grandes</h2>
+        <div class="grid-dioses">
+            <!-- Tarjeta Zeus -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1503152394-c571994fd383?q=80&w=600" alt="Estatua de Zeus" class="card-img">
+                <div class="card-content">
+                    <h3>Zeus</h3>
+                    <p>Rey del Olimpo y soberano del cielo y del trueno. Su poder es la ley suprema del cosmos, gobernando con su temible rayo.</p>
+                </div>
+            </div>
+            <!-- Tarjeta Poseidón -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1551373884-8a07c3c01ec7?q=80&w=600" alt="Estatua de Poseidón" class="card-img">
+                <div class="card-content">
+                    <h3>Poseidón</h3>
+                    <p>Gobernante absoluto de los océanos, las tormentas y los terremotos. Con su poderoso tridente puede calmar las aguas o desatar tormentas catastróficas.</p>
+                </div>
+            </div>
+            <!-- Tarjeta Hades -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?q=80&w=600" alt="Estatua del Inframundo" class="card-img">
+                <div class="card-content">
+                    <h3>Hades</h3>
+                    <p>Señor del Inframundo y guardián de las almas. Aunque temido por los mortales, es un soberano justo e implacable de las riquezas ocultas bajo la tierra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MITOS (DOS COLUMNAS) -->
+    <section id="mitos">
+        <h2 class="section-title">Historias Clásicas</h2>
+        <div class="mitos-container">
+            <!-- Mito 1 -->
+            <div class="mito-item">
+                <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=600" alt="Caja de Pandora" class="mito-img">
+                <div class="mito-texto">
+                    <h3>La Caja de Pandora</h3>
+                    <p>Según la leyenda, Pandora fue la primera mujer mortal creada por los dioses. Recibió como regalo una misteriosa caja con la estricta advertencia de nunca abrirla. Impulsada por la curiosidad, cedió a la tentación, liberando todos los males, plagas y dolores en el mundo de los hombres, dejando únicamente la "Esperanza" atrapada en el fondo.</p>
+                </div>
+            </div>
+            <!-- Mito 2 -->
+            <div class="mito-item">
+                <img src="https://images.unsplash.com/photo-1549880180-4c6d485a8771?q=80&w=600" alt="El vuelo de Ícaro" class="mito-img">
+                <div class="mito-texto">
+                    <h3>El Vuelo de Ícaro</h3>
+                    <p>Atrapados en el laberinto de Creta, el genial inventor Dédalo construyó dos pares de alas hechas de plumas y cera para él y su hijo Ícaro. Antes de emprender el vuelo hacia la libertad, Dédalo advirtió a su hijo que no volara demasiado alto. No obstante, fascinado por la libertad del cielo, Ícaro ascendió tanto que el sol derritió la cera de sus alas, cayendo trágicamente al mar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO (FORMULARIO) -->
+    <section id="contacto">
+        <h2 class="section-title">Únete al Oráculo</h2>
+        <p style="color: var(--texto-gris); margin-bottom: 2rem;">¿Quieres profundizar en el mito? Suscríbete para recibir leyendas semanales directamente en tu correo.</p>
+        <form class="form-contacto" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte al Oráculo!');">
+            <input type="text" placeholder="Tu Nombre de Héroe/Heroína" required>
+            <input type="email" placeholder="Tu Correo Electrónico" required>
+            <textarea placeholder="¿Cuál es tu mito o dios favorito?" rows="4"></textarea>
+            <button type="submit" class="btn-cta">Inscribirse</button>
+        </form>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 El Olimpo. Diseñado con pasión por la Mitología Griega.</p>
+        <p>Creado para fines educativos.</p>
+    </footer>
+
+</body>
+</html>
